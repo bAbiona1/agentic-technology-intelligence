@@ -1,0 +1,687 @@
+{
+  "name": "Technology Intelligence — MONO and MULTI",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -288,
+        192
+      ],
+      "id": "edf77531-9a09-41d9-a3db-bfd4bb9eeda8",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8025f7bc-0416-4ead-8dc2-e0022d38caf8",
+              "name": "project_profile",
+              "value": "REPLACE WITH YOUR OWN PROJECT_PROFILE",
+              "type": "string"
+            },
+            {
+              "id": "9f747b7a-e67e-4dae-a936-340f8f196d31",
+              "name": "technology_corpus",
+              "value": "REPLACE WITH YOUR OWN TECHNOLOGY_CORPUS",
+              "type": "string"
+            },
+            {
+              "id": "3f39b170-ce97-480e-99e7-739636c020ed",
+              "name": "product_corpus",
+              "value": "REPLACE WITH YOUR OWN PRODUCT_CORPUS",
+              "type": "string"
+            },
+            {
+              "id": "9ed91047-fa68-47fc-8e6a-2aaa035fc2d5",
+              "name": "funding_corpus",
+              "value": "REPLACE WITH YOUR OWN FUNDING_CORPUS",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -64,
+        192
+      ],
+      "id": "23fd229d-f126-4072-a929-d8f4fa3afde7",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Analyze the project across technology, product and funding. Cite supplied evidence, distinguish unknowns from contradictions, and provide recommendations.\nProject: {{ $json.project_profile }}\nTechnology: {{ $json.technology_corpus }}\nProduct: {{ $json.product_corpus }}\nFunding: {{ $json.funding_corpus }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        416,
+        -320
+      ],
+      "id": "b138f32b-5a39-4c68-8b88-b0bbd8f49e5b",
+      "name": "MONO - Strategic Watch Agent"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-20b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        416,
+        -128
+      ],
+      "id": "e67d759d-e740-46a5-b092-23571ec073b2",
+      "name": "Groq Chat Model"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Compare technology options using the supplied evidence. Identify benefits, constraints, measurements and unknowns.\nProject: {{ $json.project_profile }}\nSources: {{ $json.technology_corpus }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        416,
+        96
+      ],
+      "id": "2da622f9-6a5f-428c-9da8-b372c58de39e",
+      "name": "Technology scout"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-20b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        416,
+        288
+      ],
+      "id": "09b1c12d-3f6c-4f45-8e17-ad656decb823",
+      "name": "Groq Chat Model1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Identify user needs, current alternatives, potential benefits and evidence gaps.\nProject: {{ $json.project_profile }}\nSources: {{ $json.product_corpus }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        416,
+        496
+      ],
+      "id": "0a846390-f332-4db9-89d9-d6e15d04bceb",
+      "name": "Product scout"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-20b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        416,
+        672
+      ],
+      "id": "54aa093e-ce50-457a-9bde-fe5100947ec1",
+      "name": "Groq Chat Model2"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-20b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        416,
+        1072
+      ],
+      "id": "c351d166-8d6d-4cb0-9a23-ab72cae40431",
+      "name": "Groq Chat Model3"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolThink",
+      "typeVersion": 1.1,
+      "position": [
+        560,
+        304
+      ],
+      "id": "72040ca2-88b5-43e5-b744-257c4a62986a",
+      "name": "Think"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolThink",
+      "typeVersion": 1.1,
+      "position": [
+        544,
+        688
+      ],
+      "id": "d25aee42-ee0e-4d71-b83c-0a1821cbd7ab",
+      "name": "Think1"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolThink",
+      "typeVersion": 1.1,
+      "position": [
+        560,
+        1072
+      ],
+      "id": "b1261103-eb2c-47fb-8dfe-a24f6c8b5ba8",
+      "name": "Think2"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Assess each funding opportunity against its explicit criteria. Mark eligible, ineligible or unknown, and cite the decisive evidence.\nProject: {{ $json.project_profile }}\nSources: {{ $json.funding_corpus }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        416,
+        864
+      ],
+      "id": "9ca7c42f-f27f-468f-b4f9-a21b676fd4d5",
+      "name": "Funding Scout"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f391d5bb-c4d9-4bc7-bec2-8ebc20a5223c",
+              "name": "technology_output",
+              "value": "={{ $json.output }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        720,
+        96
+      ],
+      "id": "9b2ddf6c-9044-4002-8dda-a67f7607d0bd",
+      "name": "technology_handoff"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "97072e0d-35a0-4fc7-aa18-0680d81992ff",
+              "name": "product_output",
+              "value": "={{ $json.output }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        784,
+        496
+      ],
+      "id": "a53cc8d8-584a-41a4-b4f5-a8d0f8de4647",
+      "name": "Product_handoff"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "041fcc27-fb34-4986-a6cb-de7cd2e3851a",
+              "name": "funding_output",
+              "value": "= {{ $json.output }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        784,
+        864
+      ],
+      "id": "f76a508e-66ec-456b-9412-66043a3dda6e",
+      "name": "Funding Handoff"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1184,
+        432
+      ],
+      "id": "062f5358-d606-4c39-a72b-191ec696a81c",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1376,
+        592
+      ],
+      "id": "8d24d95d-6762-4b6a-83f5-9afd7a2dae0b",
+      "name": "Merge1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Verify the analyses against the original inputs. Identify unsupported claims, correct eligibility errors and preserve uncertainty.\nTechnology analysis: {{ $json.technology_output }}\nProduct analysis: {{ $json.product_output }}\nFunding analysis: {{ $json.funding_output }}\nProject: {{ $('Edit Fields').first().json.project_profile }}\nTechnology sources: {{ $('Edit Fields').first().json.technology_corpus }}\nProduct sources: {{ $('Edit Fields').first().json.product_corpus }}\nFunding sources: {{ $('Edit Fields').first().json.funding_corpus }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1600,
+        592
+      ],
+      "id": "aa55bf6a-38fb-40c7-9983-3a331476a3ae",
+      "name": "Evidence Reviewer"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-20b",
+        "options": {
+          "maxTokensToSample": 4096
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        1600,
+        752
+      ],
+      "id": "a605b728-036c-40c2-b370-fc27506737a7",
+      "name": "Groq Chat Model4"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolThink",
+      "typeVersion": 1.1,
+      "position": [
+        1760,
+        800
+      ],
+      "id": "ce95fa36-46a2-4a9b-9846-32531a18256e",
+      "name": "Think3"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c483ee6c-0d04-49d9-ab70-8f6c5e2c27e5",
+              "name": "reviewed_evidence",
+              "value": "={{ $json.output }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1952,
+        592
+      ],
+      "id": "ecc2a947-c904-44ad-8dc1-0a168275e13f",
+      "name": "Reviewer Handoff"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Develop an action plan from verified evidence. Separate recommendations from established facts and unresolved questions.\nProject: {{ $('Edit Fields').first().json.project_profile }}\nReviewed evidence: {{ $json.reviewed_evidence }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        2176,
+        592
+      ],
+      "id": "ac758500-61c2-430a-b544-ae18a093a26c",
+      "name": "Innovation Strategist"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-20b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        2192,
+        768
+      ],
+      "id": "2b2837aa-b5c1-4712-a1f9-f7845cc1f923",
+      "name": "Groq Chat Model5"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolThink",
+      "typeVersion": 1.1,
+      "position": [
+        2336,
+        800
+      ],
+      "id": "c93472ca-7350-4362-8faf-192d61aefedf",
+      "name": "Think4"
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "MONO - Strategic Watch Agent",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Technology scout",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Product scout",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Funding Scout",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "MONO - Strategic Watch Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Technology scout",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Product scout",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Funding Scout",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Think": {
+      "ai_tool": [
+        [
+          {
+            "node": "Technology scout",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Think1": {
+      "ai_tool": [
+        [
+          {
+            "node": "Product scout",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Think2": {
+      "ai_tool": [
+        [
+          {
+            "node": "Funding Scout",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Technology scout": {
+      "main": [
+        [
+          {
+            "node": "technology_handoff",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Product scout": {
+      "main": [
+        [
+          {
+            "node": "Product_handoff",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Funding Scout": {
+      "main": [
+        [
+          {
+            "node": "Funding Handoff",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "technology_handoff": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Product_handoff": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Funding Handoff": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge1": {
+      "main": [
+        [
+          {
+            "node": "Evidence Reviewer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model4": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Evidence Reviewer",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Think3": {
+      "ai_tool": [
+        [
+          {
+            "node": "Evidence Reviewer",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evidence Reviewer": {
+      "main": [
+        [
+          {
+            "node": "Reviewer Handoff",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reviewer Handoff": {
+      "main": [
+        [
+          {
+            "node": "Innovation Strategist",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model5": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Innovation Strategist",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Think4": {
+      "ai_tool": [
+        [
+          {
+            "node": "Innovation Strategist",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "nodeGroups": [],
+  "tags": []
+}
